@@ -137,7 +137,7 @@
     var mobile = SGS.nav.map(function (item) {
       if (item.dropdown) {
         var links = SGS.products.map(function (p) {
-          return '<li><a href="' + sitePath("Products/product.html?p=" + p.slug) + '">' + esc(p.name) + "</a></li>";
+          return '<li><a href="' + sitePath("products/product.html?p=" + p.slug) + '">' + esc(p.name) + "</a></li>";
         }).join("");
         return (
           '<div class="mobile-group">' +
@@ -185,7 +185,7 @@
 
   function megaCol(title, items) {
     var lis = items.map(function (p) {
-      return '<li><a href="' + sitePath("Products/product.html?p=" + p.slug) + '">' + esc(p.name) + "</a></li>";
+      return '<li><a href="' + sitePath("products/product.html?p=" + p.slug) + '">' + esc(p.name) + "</a></li>";
     }).join("");
     return '<div class="mega-col"><h3 class="mega-title">' + title + '</h3><ul class="mega-list">' + lis + "</ul></div>";
   }
@@ -276,7 +276,7 @@
 
     var prodLinks = SGS.products.map(function (p) {
       var shortName = p.name.replace(/\s+in\s+Bangalore.*$/i, "");
-      return '<li><a href="' + sitePath("Products/product.html?p=" + p.slug) + '">' + esc(shortName) + "</a></li>";
+      return '<li><a href="' + sitePath("products/product.html?p=" + p.slug) + '">' + esc(shortName) + "</a></li>";
     }).join("");
 
     var socials = [
@@ -441,7 +441,7 @@
       '<div class="product-card-body"><div><span class="product-card-category">' + esc(p.categoryLabel) + "</span>" +
       '<h3 class="product-card-title">' + esc(p.name) + "</h3>" +
       '<p class="product-card-summary">' + esc(p.summary) + "</p></div>" +
-      '<div class="product-card-actions"><a class="view-btn" href="' + sitePath("Products/product.html?p=" + p.slug) + '">View Details ' + ICON.arrow + "</a>" +
+      '<div class="product-card-actions"><a class="view-btn" href="' + sitePath("products/product.html?p=" + p.slug) + '">View Details ' + ICON.arrow + "</a>" +
       '<div class="product-card-tools">' +
       '<a class="product-wa-btn" href="' + waHref + '" target="_blank" rel="noopener noreferrer" aria-label="Enquire on WhatsApp about ' + esc(p.name) + '" title="WhatsApp Enquiry">' + ICON.waSm + "</a>" +
       '<button type="button" class="product-quickview-btn" data-quickview="' + p.slug + '" aria-label="Quick view ' + esc(p.name) + '" title="Quick View">' +
@@ -528,8 +528,8 @@
         var isVideo = g.type === "video";
         var media = isVideo
           ? '<video class="gallery-card-video" poster="' + esc(sitePath(g.poster)) + '" muted playsinline preload="none" aria-hidden="true"><source src="' + esc(sitePath(g.src)) + '" type="video/mp4"></video>' +
-            '<span class="gallery-type-badge is-video"><i class="bi bi-camera-video-fill" aria-hidden="true"></i> Video</span>' +
-            '<span class="masonry-play" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><circle cx="24" cy="24" r="21"></circle><path d="m20 15 14 9-14 9z"></path></svg></span>'
+          '<span class="gallery-type-badge is-video"><i class="bi bi-camera-video-fill" aria-hidden="true"></i> Video</span>' +
+          '<span class="masonry-play" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><circle cx="24" cy="24" r="21"></circle><path d="m20 15 14 9-14 9z"></path></svg></span>'
           : img(g.src, g.alt) + '<span class="gallery-type-badge"><i class="bi bi-image" aria-hidden="true"></i> Photo</span>';
         return (
           '<article class="gallery-card reveal" style="--d:' + ((i % 3) * 80) + 'ms">' +
@@ -571,7 +571,7 @@
       box.setAttribute("aria-label", g.title + " — " + (isVideo ? "video" : "image") + " " + (state.index + 1) + " of " + items.length);
       var media = isVideo
         ? '<video class="lb-video" controls autoplay playsinline preload="metadata" aria-label="' + esc(g.title) + '">' +
-          '<source src="' + esc(sitePath(g.src)) + '" type="video/mp4">Your browser does not support MP4 video.</video>'
+        '<source src="' + esc(sitePath(g.src)) + '" type="video/mp4">Your browser does not support MP4 video.</video>'
         : img(g.src, g.alt, true);
       box.innerHTML =
         '<button type="button" class="lb-btn lb-close" data-lb-close aria-label="Close gallery">' + ICON.close + "</button>" +
@@ -695,7 +695,7 @@
     setMeta('meta[property="og:description"]', p.metaDescription || p.summary);
     setMeta('meta[name="twitter:title"]', p.seoTitle || document.title);
     setMeta('meta[name="twitter:description"]', p.metaDescription || p.summary);
-    setCanonical("Products/product.html?p=" + p.slug);
+    setCanonical("products/product.html?p=" + p.slug);
 
     var shots = [[p.hero, p.name]].concat(p.gallery);
     var feats = p.features.map(function (f) { return "<li>" + esc(f) + "</li>"; }).join("");
@@ -703,9 +703,9 @@
     var overviewHtml = esc(p.overview).replace(/\n\n/g, "<br><br>");
     var benefitHtml = p.content
       ? '<div class="product-benefit-grid">' + p.content.benefitDetails.map(function (b) {
-          return '<article class="product-benefit-card"><h3>' + esc(b[0]) + "</h3><p>" + esc(b[1]) + "</p></article>";
-        }).join("") + "</div>" +
-        (p.content.benefitNote ? '<p class="product-benefit-note">' + esc(p.content.benefitNote) + "</p>" : "")
+        return '<article class="product-benefit-card"><h3>' + esc(b[0]) + "</h3><p>" + esc(b[1]) + "</p></article>";
+      }).join("") + "</div>" +
+      (p.content.benefitNote ? '<p class="product-benefit-note">' + esc(p.content.benefitNote) + "</p>" : "")
       : '<ul class="feat-list">' + feats + "</ul>";
     var thumbs = shots.map(function (s, i) {
       return '<button type="button" class="detail-thumb' + (i === 0 ? " is-active" : "") + '" data-thumb="' + i + '" aria-label="View image ' + (i + 1) + ' of ' + p.name + '">' +
@@ -743,19 +743,19 @@
       var faqTitle = c.faqTitle || "Frequently asked questions";
       var checksHtml = c.checks
         ? '<div class="row g-5" style="padding-top:3rem"><div class="col-12"><h2>' + esc(c.checksTitle || "Before you begin") + '</h2><ul class="feat-list" style="margin-top:1.25rem">' +
-          c.checks.map(function (item) { return "<li>" + esc(item) + "</li>"; }).join("") +
-          "</ul><p style=\"margin-top:1rem\">" + esc(c.checksNote || "") + "</p></div></div>"
+        c.checks.map(function (item) { return "<li>" + esc(item) + "</li>"; }).join("") +
+        "</ul><p style=\"margin-top:1rem\">" + esc(c.checksNote || "") + "</p></div></div>"
         : "";
       var comparisonHtml = c.comparison
         ? '<div class="row g-5" style="padding-top:3rem"><div class="col-12"><h2>' + esc(c.comparison.title) + '</h2>' +
-          '<p class="lead-text" style="margin-top:1.25rem">' + esc(c.comparison.intro).replace(/\n\n/g, "<br><br>") + "</p>" +
-          '<div class="table-responsive" style="margin-top:1.25rem"><table class="table"><thead><tr>' +
-          c.comparison.headers.map(function (h) { return "<th>" + esc(h) + "</th>"; }).join("") +
-          "</tr></thead><tbody>" +
-          c.comparison.rows.map(function (row) {
-            return "<tr>" + row.map(function (cell) { return "<td>" + esc(cell) + "</td>"; }).join("") + "</tr>";
-          }).join("") +
-          "</tbody></table></div><p style=\"margin-top:1rem\">" + esc(c.comparison.note) + "</p></div></div>"
+        '<p class="lead-text" style="margin-top:1.25rem">' + esc(c.comparison.intro).replace(/\n\n/g, "<br><br>") + "</p>" +
+        '<div class="table-responsive" style="margin-top:1.25rem"><table class="table"><thead><tr>' +
+        c.comparison.headers.map(function (h) { return "<th>" + esc(h) + "</th>"; }).join("") +
+        "</tr></thead><tbody>" +
+        c.comparison.rows.map(function (row) {
+          return "<tr>" + row.map(function (cell) { return "<td>" + esc(cell) + "</td>"; }).join("") + "</tr>";
+        }).join("") +
+        "</tbody></table></div><p style=\"margin-top:1rem\">" + esc(c.comparison.note) + "</p></div></div>"
         : "";
 
       extraContent =
@@ -765,8 +765,8 @@
         "</p></div></div>" +
         (c.productUnderstanding
           ? '<div class="row g-5" style="padding-top:3rem"><div class="col-12"><h2>' + esc(c.productUnderstandingTitle || "Understanding the product") + '</h2><p class="lead-text" style="margin-top:1.25rem">' +
-            esc(c.productUnderstanding).replace(/\n\n/g, "<br><br>") +
-            "</p></div></div>"
+          esc(c.productUnderstanding).replace(/\n\n/g, "<br><br>") +
+          "</p></div></div>"
           : "") +
         comparisonHtml +
         '<div class="row g-4" style="padding-top:3rem"><div class="col-12"><h2>' + typesTitle + '</h2><ul class="feat-list" style="margin-top:1.25rem">' +
@@ -1032,7 +1032,7 @@
     var ready = function () { v.classList.add("is-ready"); };
     v.addEventListener("loadeddata", ready);
     v.addEventListener("error", function () { v.style.display = "none"; });
-    var tryPlay = function () { var p = v.play(); if (p && p.catch) p.catch(function () {}); };
+    var tryPlay = function () { var p = v.play(); if (p && p.catch) p.catch(function () { }); };
     document.addEventListener("touchstart", tryPlay, { once: true, passive: true });
     document.addEventListener("click", tryPlay, { once: true });
     tryPlay();
@@ -1122,20 +1122,24 @@
     var host = $("[data-system-tabs]");
     if (!host) return;
     var groups = [
-      { key: "uPVC", title: "uPVC Systems", image: "assets/images/optimized/upvc-casement-windows.webp",
+      {
+        key: "uPVC", title: "uPVC Systems", image: "assets/images/optimized/upvc-casement-windows.webp",
         alt: "uPVC casement windows manufactured by SGS",
         points: ["Multi-chamber profiles for thermal and acoustic comfort",
-                 "Reinforced steel cores inside the uPVC chamber",
-                 "Compression gaskets for a weathertight seal",
-                 "No painting or repainting required over the life of the frame"],
-        range: SGS.products.filter(function (p) { return p.material === "uPVC"; }) },
-      { key: "Aluminium", title: "Aluminium Systems", image: "assets/images/optimized/aluminium-sliding-windows.webp",
+          "Reinforced steel cores inside the uPVC chamber",
+          "Compression gaskets for a weathertight seal",
+          "No painting or repainting required over the life of the frame"],
+        range: SGS.products.filter(function (p) { return p.material === "uPVC"; })
+      },
+      {
+        key: "Aluminium", title: "Aluminium Systems", image: "assets/images/optimized/aluminium-sliding-windows.webp",
         alt: "Aluminium sliding windows manufactured by SGS",
         points: ["Slim extruded profiles maximise the glazed area",
-                 "Engineered for large spans and tall elevations",
-                 "Anodised or powder-coated in a wide colour palette",
-                 "High strength-to-weight ratio for heavy sashes"],
-        range: SGS.products.filter(function (p) { return p.material === "Aluminium"; }) },
+          "Engineered for large spans and tall elevations",
+          "Anodised or powder-coated in a wide colour palette",
+          "High strength-to-weight ratio for heavy sashes"],
+        range: SGS.products.filter(function (p) { return p.material === "Aluminium"; })
+      },
     ];
 
     host.innerHTML =
@@ -1181,39 +1185,69 @@
   ];
 
   var FAQS = [
-    { q: "Do you manufacture both uPVC and aluminium systems?",
-      a: "Yes. SGS manufactures uPVC and Aluminium Windows and Doors Systems — sliding, casement and French windows, partitions and doors, louvers and ventilators, grills and mosquito nets. Manufacturing both materials in-house means a project can be specified as one coordinated package." },
-    { q: "Which technology do your systems use?",
-      a: "Our offerings adopt German Technology with raw materials meeting international quality standards, ensuring aesthetic finish and durability across every unit we fabricate." },
-    { q: "What colours and finishes are available?",
-      a: "The SGS range is offered in Mahogany, Walnut, Golden Oak, Dark Oak, Anthracite Grey, Black Smooth, White and Brown. Availability depends on the profile system and the project specification, so we confirm your preferred finish at consultation." },
-    { q: "Can mosquito nets be added to any window or door?",
-      a: "Yes. Mosquito nets are supplied in fixed, pleated and retractable formats held in slim aluminium frames, and can be specified alongside any window or door in the SGS range." },
-    { q: "Which project sectors do you work in?",
-      a: "We work closely with architects, builders and contractors across educational, healthcare, commercial and apartment projects, as well as luxury residential homes, offices and balcony or outdoor spaces." },
-    { q: "Where are you located and how do I get a quote?",
-      a: "Our works and office are at No. 7, 1st Main, 3rd Cross, Gurusarvabhouma Nagar, Industrial Area, Nayandahalli, Mysuru Road, Bengaluru - 560039. Call 080 26722077 or +91 98451 66677, or submit the enquiry form on the Contact page." },
+    {
+      q: "Do you manufacture both uPVC and aluminium systems?",
+      a: "Yes. SGS manufactures uPVC and Aluminium Windows and Doors Systems — sliding, casement and French windows, partitions and doors, louvers and ventilators, grills and mosquito nets. Manufacturing both materials in-house means a project can be specified as one coordinated package."
+    },
+    {
+      q: "Which technology do your systems use?",
+      a: "Our offerings adopt German Technology with raw materials meeting international quality standards, ensuring aesthetic finish and durability across every unit we fabricate."
+    },
+    {
+      q: "What colours and finishes are available?",
+      a: "The SGS range is offered in Mahogany, Walnut, Golden Oak, Dark Oak, Anthracite Grey, Black Smooth, White and Brown. Availability depends on the profile system and the project specification, so we confirm your preferred finish at consultation."
+    },
+    {
+      q: "Can mosquito nets be added to any window or door?",
+      a: "Yes. Mosquito nets are supplied in fixed, pleated and retractable formats held in slim aluminium frames, and can be specified alongside any window or door in the SGS range."
+    },
+    {
+      q: "Which project sectors do you work in?",
+      a: "We work closely with architects, builders and contractors across educational, healthcare, commercial and apartment projects, as well as luxury residential homes, offices and balcony or outdoor spaces."
+    },
+    {
+      q: "Where are you located and how do I get a quote?",
+      a: "Our works and office are at No. 7, 1st Main, 3rd Cross, Gurusarvabhouma Nagar, Industrial Area, Nayandahalli, Mysuru Road, Bengaluru - 560039. Call 080 26722077 or +91 98451 66677, or submit the enquiry form on the Contact page."
+    },
   ];
 
   var HOME_FAQS = [
-    { q: "What does SGS Windows & Doors offer in Bangalore?",
-      a: "SGS Windows & Doors offers uPVC and aluminium windows, doors, partitions, louvers or ventilators, grills, balcony coverings and mosquito net installation for homes and commercial properties in Bangalore. Each product page has more detail on its applications and features." },
-    { q: "Is uPVC or aluminium better for windows in Bangalore?",
-      a: "Neither material is best for every opening. uPVC is often considered for homes where easy upkeep and a uniform look matter. Aluminium is often considered for slim frames or larger openings. The right option depends on the opening, site conditions, design and budget." },
-    { q: "Can you install windows in an existing apartment or home?",
-      a: "Existing buildings can often be fitted with new windows or doors, subject to the condition of the opening and any building or apartment-association rules. A site measurement helps determine how the replacement should be planned." },
-    { q: "Do you offer both products and installation?",
-      a: "We discuss product selection, measurements, quotation and installation requirements for each enquiry. The written quotation will confirm what is included and the responsibilities for your project." },
-    { q: "How do I get a quotation for windows and doors?",
-      a: "Call 080 26722077, WhatsApp 080 26722077 or use the enquiry form. Share the product type, number of openings and your Bangalore location. We can discuss a site visit and provide a written quotation based on the agreed requirements." },
-    { q: "What affects the cost of windows and doors?",
-      a: "The cost depends on the material, size and number of openings, opening style, glass, hardware, finish and installation requirements. A quotation can be prepared after we understand the project and, where needed, measure on site." },
-    { q: "Which window style is best for balconies?",
-      a: "Sliding windows are often used where space is limited, while French windows suit larger openings leading to a balcony. For an enclosure, see the uPVC balcony covering product page. Check any apartment-association rules before starting work." },
-    { q: "Can I add mosquito nets to my windows and doors?",
-      a: "Mosquito nets can be fitted to many window and door types. The suitable net depends on how the opening works, so share your window or door style when you enquire." },
-    { q: "Which areas in Bangalore do you serve?",
-      a: "SGS Windows & Doors serves customers in Bangalore, Karnataka. Share your location when you enquire and we will confirm availability for your area." },
+    {
+      q: "What does SGS Windows & Doors offer in Bangalore?",
+      a: "SGS Windows & Doors offers uPVC and aluminium windows, doors, partitions, louvers or ventilators, grills, balcony coverings and mosquito net installation for homes and commercial properties in Bangalore. Each product page has more detail on its applications and features."
+    },
+    {
+      q: "Is uPVC or aluminium better for windows in Bangalore?",
+      a: "Neither material is best for every opening. uPVC is often considered for homes where easy upkeep and a uniform look matter. Aluminium is often considered for slim frames or larger openings. The right option depends on the opening, site conditions, design and budget."
+    },
+    {
+      q: "Can you install windows in an existing apartment or home?",
+      a: "Existing buildings can often be fitted with new windows or doors, subject to the condition of the opening and any building or apartment-association rules. A site measurement helps determine how the replacement should be planned."
+    },
+    {
+      q: "Do you offer both products and installation?",
+      a: "We discuss product selection, measurements, quotation and installation requirements for each enquiry. The written quotation will confirm what is included and the responsibilities for your project."
+    },
+    {
+      q: "How do I get a quotation for windows and doors?",
+      a: "Call 080 26722077, WhatsApp 080 26722077 or use the enquiry form. Share the product type, number of openings and your Bangalore location. We can discuss a site visit and provide a written quotation based on the agreed requirements."
+    },
+    {
+      q: "What affects the cost of windows and doors?",
+      a: "The cost depends on the material, size and number of openings, opening style, glass, hardware, finish and installation requirements. A quotation can be prepared after we understand the project and, where needed, measure on site."
+    },
+    {
+      q: "Which window style is best for balconies?",
+      a: "Sliding windows are often used where space is limited, while French windows suit larger openings leading to a balcony. For an enclosure, see the uPVC balcony covering product page. Check any apartment-association rules before starting work."
+    },
+    {
+      q: "Can I add mosquito nets to my windows and doors?",
+      a: "Mosquito nets can be fitted to many window and door types. The suitable net depends on how the opening works, so share your window or door style when you enquire."
+    },
+    {
+      q: "Which areas in Bangalore do you serve?",
+      a: "SGS Windows & Doors serves customers in Bangalore, Karnataka. Share your location when you enquire and we will confirm availability for your area."
+    },
   ];
 
   function renderFaq() {
@@ -1282,7 +1316,7 @@
       "<p>" + esc(p.summary) + "</p>" +
       '<ul class="qv-feats">' + feats + "</ul>" +
       '<div class="d-flex flex-wrap gap-2" style="margin-top:1.5rem">' +
-      '<a class="sgs-btn sgs-btn-primary" href="' + sitePath("Products/product.html?p=" + p.slug) + '"><span>Full Details ' +
+      '<a class="sgs-btn sgs-btn-primary" href="' + sitePath("products/product.html?p=" + p.slug) + '"><span>Full Details ' +
       '<i class="bi bi-arrow-right arrow" aria-hidden="true"></i></span></a>' +
       '<a class="sgs-btn sgs-btn-wa" href="' + waUrl("Hello SGS Windows & Doors, I am interested in " + p.name + ". Please share details and a quotation.") + '" target="_blank" rel="noopener noreferrer"><span>' + ICON.waSm + " WhatsApp</span></a>" +
       '<a class="sgs-btn sgs-btn-outline" href="' + sitePath("contact/contact.html") + '"><span>Enquire</span></a>' +
