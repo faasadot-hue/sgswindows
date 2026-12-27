@@ -36,20 +36,20 @@ SGS.company = {
 };
 
 SGS.nav = [
-  { label: "Home", href: "index.html", key: "home" },
-  { label: "About Us", href: "about/about.html", key: "about" },
-  { label: "Products", href: "products/products.html", key: "products", dropdown: true },
-  { label: "Applications", href: "applications/applications.html", key: "applications" },
+  { label: "Home", href: "", key: "home" },
+  { label: "About Us", href: "About-Us/", key: "about" },
+  { label: "Products", href: "Products/", key: "products", dropdown: true },
+  { label: "Applications", href: "Applications/", key: "applications" },
   {
     label: "Gallery",
-    href: "gallery/gallery.html",
+    href: "Gallery/",
     key: "gallery",
     sub: [
-      { label: "Images", href: "gallery/gallery.html?type=image", icon: "image" },
-      { label: "Videos", href: "gallery/gallery.html?type=video", icon: "camera-video" },
+      { label: "Images", href: "Gallery/?type=image", icon: "image" },
+      { label: "Videos", href: "Gallery/?type=video", icon: "camera-video" },
     ],
   },
-  { label: "Contact Us", href: "contact/contact.html", key: "contact" },
+  { label: "Contact Us", href: "Contact-Us/", key: "contact" },
 ];
 
 /* ------------------------------ Products ------------------------------ */
