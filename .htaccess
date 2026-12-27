@@ -11,18 +11,31 @@ ErrorDocument 404 /404.html
   RewriteCond %{HTTP_HOST} ^www\.sgswindow\.com$ [NC]
   RewriteRule ^ https://sgswindow.com%{REQUEST_URI} [L,R=301]
 
-  # Redirect legacy .html URLs to clean folder URLs (no .html in live URL)
-  RewriteRule ^index\.html$ / [R=301,L]
-  RewriteRule ^(.*/)?index\.html$ /$1 [R=301,L]
-  RewriteRule ^about/about\.html$ /about/ [R=301,L]
-  RewriteRule ^products/products\.html$ /products/ [R=301,L]
-  RewriteRule ^applications/applications\.html$ /applications/ [R=301,L]
-  RewriteRule ^gallery/gallery\.html$ /gallery/ [R=301,L]
-  RewriteRule ^contact/contact\.html$ /contact/ [R=301,L]
+  # Redirect legacy .html and index.html URLs to clean folder URLs (no redirect loop)
+  RewriteCond %{THE_REQUEST} \s/+index\.html[\s?] [NC]
+  RewriteRule ^ / [R=301,L]
+  RewriteCond %{THE_REQUEST} \s/+(.+?)/index\.html[\s?] [NC]
+  RewriteRule ^ /%1/ [R=301,L]
 
-  # Redirect old query-param product URLs if visited directly
+  RewriteRule ^Home/?$ / [R=301,L,NC]
+  RewriteRule ^about/about\.html$ /About-Us/ [R=301,L]
+  RewriteRule ^about/?$ /About-Us/ [R=301,L]
+  RewriteRule ^products/products\.html$ /Products/ [R=301,L]
+  RewriteRule ^applications/applications\.html$ /Applications/ [R=301,L]
+  RewriteRule ^gallery/gallery\.html$ /Gallery/ [R=301,L]
+  RewriteRule ^contact/contact\.html$ /Contact-Us/ [R=301,L]
+  RewriteRule ^contact/?$ /Contact-Us/ [R=301,L]
+
+  # Redirect old query-param product URLs to clean slug folders
   RewriteCond %{THE_REQUEST} \s/+products/product\.html\?p=([a-z0-9-]+) [NC]
   RewriteRule ^ /%1/? [R=301,L]
+
+  # Support lowercase clean URL aliases without redirect loops
+  RewriteRule ^about-us/?$ About-Us/index.html [L]
+  RewriteRule ^products/?$ Products/index.html [L]
+  RewriteRule ^applications/?$ Applications/index.html [L]
+  RewriteRule ^gallery/?$ Gallery/index.html [L]
+  RewriteRule ^contact-us/?$ Contact-Us/index.html [L]
 </IfModule>
 
 <IfModule mod_deflate.c>
