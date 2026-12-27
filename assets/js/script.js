@@ -27,10 +27,15 @@
     var msg = text || "Hello SGS Windows & Doors, I would like a free consultation for uPVC / aluminium windows and doors in Bangalore.";
     return "https://wa.me/" + C.whatsapp + "?text=" + encodeURIComponent(msg);
   }
+  function smsUrl(text) {
+    var num = C.sms || "+919845166777";
+    var msg = text || "Hello SGS Windows & Doors, I would like a free consultation for uPVC / aluminium windows and doors in Bangalore.";
+    return "sms:" + num + "?body=" + encodeURIComponent(msg);
+  }
   function fillTokens(str) {
     return String(str == null ? "" : str)
       .replace(/\[PHONE\]/g, C.phones[0].label + " / " + C.phones[1].label)
-      .replace(/\[WHATSAPP\]/g, C.phones[0].label)
+      .replace(/\[WHATSAPP\]/g, C.phones[1].label)
       .replace(/\[EMAIL\]/g, C.emails[0]);
   }
   function esc(s) {
@@ -321,6 +326,7 @@
       "<span>" + C.emails.map(function (e) { return '<a href="mailto:' + e + '">' + e + "</a>"; }).join("") + "</span>" +
       '<a href="' + C.websiteUrl + '" target="_blank" rel="noopener noreferrer">' + C.website + "</a>" +
       '<a class="footer-wa-link" href="' + waUrl() + '" target="_blank" rel="noopener noreferrer">' + ICON.waSm + "<span>WhatsApp Enquiry</span></a>" +
+      '<a class="footer-wa-link" href="' + smsUrl() + '"><i class="bi bi-chat-dots-fill" aria-hidden="true"></i><span>Send SMS (' + esc(C.phones[1].label) + ")</span></a>" +
       "</address></div>" +
       "</div></div>" +
       '<div class="container footer-bottom"><p>© <span data-year></span> ' + C.legalName + " (" + C.brand + "). All rights reserved.</p>" +
@@ -834,7 +840,7 @@
       extraContent +
 
       (p.content
-        ? '<div class="cta-band" style="margin-top:3rem"><h2>' + esc(p.content.quotationTitle || ("Enquire about " + p.name.toLowerCase())) + '</h2><p style="margin-top:1rem">' + esc(fillTokens(p.content.quotation)) + '</p><p style="margin-top:1rem">Call: ' + esc(C.phones[0].label) + '<br>WhatsApp: ' + esc(C.phones[0].label) + '<br>Email: ' + esc(C.emails[0]) + '</p><div class="d-flex flex-wrap gap-3" style="margin-top:1.5rem"><a class="sgs-btn sgs-btn-light sgs-btn-lg" href="' + sitePath("Contact-Us/") + '"><span>Request a Site Measurement</span></a><a class="sgs-btn sgs-btn-wa sgs-btn-lg" href="' + waUrl("Hello SGS Windows & Doors, I would like a site measurement and quote for " + p.name + ".") + '" target="_blank" rel="noopener noreferrer"><span>' + ICON.waSm + " WhatsApp Us</span></a></div></div>"
+        ? '<div class="cta-band" style="margin-top:3rem"><h2>' + esc(p.content.quotationTitle || ("Enquire about " + p.name.toLowerCase())) + '</h2><p style="margin-top:1rem">' + esc(fillTokens(p.content.quotation)) + '</p><p style="margin-top:1rem">Call: ' + esc(C.phones[0].label) + '<br>WhatsApp / SMS: ' + esc(C.phones[1].label) + '<br>Email: ' + esc(C.emails[0]) + '</p><div class="d-flex flex-wrap gap-3" style="margin-top:1.5rem"><a class="sgs-btn sgs-btn-light sgs-btn-lg" href="' + sitePath("Contact-Us/") + '"><span>Request a Site Measurement</span></a><a class="sgs-btn sgs-btn-wa sgs-btn-lg" href="' + waUrl("Hello SGS Windows & Doors, I would like a site measurement and quote for " + p.name + ".") + '" target="_blank" rel="noopener noreferrer"><span>' + ICON.waSm + ' WhatsApp Us</span></a><a class="sgs-btn sgs-btn-light sgs-btn-lg" href="' + smsUrl("Hello SGS Windows & Doors, I would like a site measurement and quote for " + p.name + ".") + '"><span>Send SMS</span></a></div></div>'
         : "") +
 
       '<div class="sep-note" style="border-color:var(--navy-100)">' + esc(SGS.finishNote) + "</div>" +
@@ -900,7 +906,7 @@
     if (formNote) {
       formNote.textContent = endpoint
         ? "Your details are used only to respond to this enquiry and are sent to our configured delivery service."
-        : "Your details are used only to respond to this enquiry. This form is not connected to a delivery service yet; a form endpoint or email service must be configured before messages can be sent.";
+        : "Your details are used only to respond to this enquiry and will open WhatsApp or SMS to +91 98451 66777.";
     }
 
     function clearFieldError(field) {
@@ -1000,8 +1006,29 @@
       };
 
       if (!endpoint) {
-        showStatus("error", "Your details are valid, but this form is not connected to a message delivery service, so nothing has been sent. Please call, WhatsApp or email us using the contact details on this page.");
-        toast("Enquiry not sent", "A form endpoint or email service must be configured to deliver messages.", "error", 7000);
+        var directMsg =
+          "New SGS Windows & Doors Enquiry\n" +
+          "Name: " + v.name.trim() + "\n" +
+          "Phone: +91 " + v.phone + "\n" +
+          "Email: " + v.email.trim() + "\n" +
+          "Product: " + v.product + "\n" +
+          "Project Type: " + v.projectType + "\n" +
+          "Location: " + v.location.trim() + "\n" +
+          "Message: " + v.message.trim();
+        var waHref = waUrl(directMsg);
+        var smsHref = smsUrl(directMsg);
+        var box = $("[data-status]", form);
+        box.innerHTML =
+          '<div class="form-msg is-success">' +
+          '<p style="margin:0 0 .75rem">Your enquiry is ready for ' + esc(C.phones[1].label) + ". Choose WhatsApp or SMS to send it directly:</p>" +
+          '<div class="d-flex flex-wrap gap-2">' +
+          '<a class="sgs-btn sgs-btn-wa" href="' + waHref + '" target="_blank" rel="noopener noreferrer"><span>' + ICON.waSm + " Send via WhatsApp</span></a>" +
+          '<a class="sgs-btn sgs-btn-primary" href="' + smsHref + '"><span>Send SMS (' + esc(C.phones[1].label) + ")</span></a>" +
+          "</div></div>";
+        box.setAttribute("role", "status");
+        box.setAttribute("aria-live", "polite");
+        window.open(waHref, "_blank", "noopener,noreferrer");
+        toast("Enquiry ready", "Opening WhatsApp — or tap Send SMS to message " + C.phones[1].label + ".", "success", 7000);
         return;
       }
 
@@ -1223,7 +1250,7 @@
     },
     {
       q: "Where are you located and how do I get a quote?",
-      a: "Our works and office are at No. 7, 1st Main, 3rd Cross, Gurusarvabhouma Nagar, Industrial Area, Nayandahalli, Mysuru Road, Bengaluru - 560039. Call 080 26722077 or +91 98451 66677, or submit the enquiry form on the Contact page."
+      a: "Our works and office are at No. 7, 1st Main, 3rd Cross, Gurusarvabhouma Nagar, Industrial Area, Nayandahalli, Mysuru Road, Bengaluru - 560039. Call 080 26722077 or +91 98451 66777, or submit the enquiry form on the Contact page."
     },
   ];
 
@@ -1246,7 +1273,7 @@
     },
     {
       q: "How do I get a quotation for windows and doors?",
-      a: "Call 080 26722077, WhatsApp 080 26722077 or use the enquiry form. Share the product type, number of openings and your Bangalore location. We can discuss a site visit and provide a written quotation based on the agreed requirements."
+      a: "Call 080 26722077, WhatsApp or SMS +91 98451 66777, or use the enquiry form. Share the product type, number of openings and your Bangalore location. We can discuss a site visit and provide a written quotation based on the agreed requirements."
     },
     {
       q: "What affects the cost of windows and doors?",

@@ -22,9 +22,10 @@ SGS.company = {
   },
   phones: [
     { label: "080 26722077", href: "tel:+918026722077" },
-    { label: "+91 98451 66677", href: "tel:+919845166677" },
+    { label: "+91 98451 66777", href: "tel:+919845166777" },
   ],
-  whatsapp: "918026722077",
+  whatsapp: "919845166777",
+  sms: "+919845166777",
   emails: ["info@saiglazingsystems.in"],
   formEndpoint: "",
   website: "sgswindow.com",
