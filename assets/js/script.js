@@ -54,7 +54,7 @@
     return "home";
   }
   var PAGE = currentPageKey();
-  var HOME_PAGE = (location.pathname.split("/").pop() || "index.html") === "index.html";
+  var HOME_PAGE = !!$(".sgs-hero");
 
   /* ------------------------------ SVG icons ------------------------------ */
 
@@ -501,7 +501,7 @@
       var cats = ["All"].concat(itemsByType().map(function (g) { return g.category; })
         .filter(function (v, i, a) { return a.indexOf(v) === i; }));
       if (HOME_PAGE) {
-        cats = ["All", "SGS Works", "Videos", "Apartments", "Commercial"].filter(function (c) {
+        cats = ["All", "Residential", "Apartments", "Commercial", "SGS Works", "Videos"].filter(function (c) {
           return cats.indexOf(c) !== -1;
         });
       }
