@@ -42,19 +42,25 @@
     return '<img src="' + esc(sitePath(src)) + '" alt="' + esc(alt || "") + '"' +
       (eager ? ' loading="eager" fetchpriority="high" decoding="async"' : ' loading="lazy" decoding="async"') + '>';
   }
+  function productHref(p) {
+    return sitePath((p.urlSlug || ("products/product.html?p=" + p.slug)).replace(/^\/+/, ""));
+  }
   function currentPageKey() {
-    var p = location.pathname.split("/").pop() || "index.html";
-    if (!p) return "home";
-    if (p.indexOf("about") === 0) return "about";
-    if (p.indexOf("products") === 0) return "products";
-    if (p.indexOf("product") === 0) return "product";
-    if (p.indexOf("applications") === 0) return "applications";
-    if (p.indexOf("gallery") === 0) return "gallery";
-    if (p.indexOf("contact") === 0) return "contact";
+    var attr = document.body && document.body.getAttribute("data-page");
+    if (attr) return attr;
+    var segs = location.pathname.replace(/\/index\.html$/i, "").split("/").filter(Boolean);
+    var last = segs.length ? segs[segs.length - 1].toLowerCase() : "";
+    if (!last || last === "index.html") return "home";
+    if (last.indexOf("about") === 0) return "about";
+    if (last.indexOf("products") === 0) return "products";
+    if (last.indexOf("product") === 0 || document.querySelector("[data-product-detail]")) return "product";
+    if (last.indexOf("applications") === 0) return "applications";
+    if (last.indexOf("gallery") === 0) return "gallery";
+    if (last.indexOf("contact") === 0) return "contact";
     return "home";
   }
   var PAGE = currentPageKey();
-  var HOME_PAGE = (location.pathname.split("/").pop() || "index.html") === "index.html";
+  var HOME_PAGE = PAGE === "home";
 
   /* ------------------------------ SVG icons ------------------------------ */
 
@@ -84,7 +90,7 @@
   };
 
   function logo() {
-    return '<a class="brand" href="' + sitePath("index.html") + '" aria-label="SGS Windows and Doors — home">' +
+    return '<a class="brand" href="' + sitePath("") + '" aria-label="SGS Windows and Doors — home">' +
       '<img class="brand-mark" src="' + sitePath("assets/images/logo.webp") +
       '" alt="SGS Windows &amp; Doors — Sai Glazing Systems" width="1280" height="853"></a>';
   }
@@ -106,12 +112,12 @@
           item.label + ICON.caret + "</button>" +
           '<ul class="mega"><li class="mega-panel">' +
           '<div class="mega-head"><span class="mega-label">Specialist In</span>' +
-          '<a class="mega-all" href="' + sitePath("products/products.html") + '">View All Products &rarr;</a></div>' +
+          '<a class="mega-all" href="' + sitePath("products/") + '">View All Products &rarr;</a></div>' +
           '<div class="mega-cols">' +
           megaCol("uPVC Systems", upvc) +
           megaCol("Aluminium Systems", alu) +
           "</div>" +
-          '<div class="mega-foot"><a href="' + sitePath("contact/contact.html") + '">Need help choosing a system? <strong>Get a free consultation &rarr;</strong></a></div>' +
+          '<div class="mega-foot"><a href="' + sitePath("contact/") + '">Need help choosing a system? <strong>Get a free consultation &rarr;</strong></a></div>' +
           "</li></ul></li>"
         );
       }
@@ -137,12 +143,12 @@
     var mobile = SGS.nav.map(function (item) {
       if (item.dropdown) {
         var links = SGS.products.map(function (p) {
-          return '<li><a href="' + sitePath("products/product.html?p=" + p.slug) + '">' + esc(p.name) + "</a></li>";
+          return '<li><a href="' + productHref(p) + '">' + esc(p.name) + "</a></li>";
         }).join("");
         return (
           '<div class="mobile-group">' +
           '<button type="button" class="mobile-link" data-sub-toggle aria-expanded="false">Products ' + ICON.caret + "</button>" +
-          '<div class="mobile-sub"><a class="mobile-sub-all" href="' + sitePath("products/products.html") + '">View All Products <span>&rarr;</span></a>' +
+          '<div class="mobile-sub"><a class="mobile-sub-all" href="' + sitePath("products/") + '">View All Products <span>&rarr;</span></a>' +
           '<ul class="mobile-prod-list">' + links + "</ul></div></div>"
         );
       }
@@ -170,13 +176,13 @@
       logo() +
       '<nav class="nav-desktop" aria-label="Primary"><ul class="nav-list">' + desktop + "</ul></nav>" +
       '<div class="nav-cta-wrap">' +
-      '<a class="sgs-btn sgs-btn-primary" href="' + sitePath("contact/contact.html") + '"><span>Get a Quote ' + ICON.arrow + "</span></a>" +
+      '<a class="sgs-btn sgs-btn-primary" href="' + sitePath("contact/") + '"><span>Get a Quote ' + ICON.arrow + "</span></a>" +
       '<button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">' +
       '<span class="burger"><span></span><span></span><span></span></span></button>' +
       "</div></div></div>" +
       '<div class="mobile-menu" id="mobile-menu"><nav class="mobile-nav" aria-label="Mobile">' + mobile +
       '<div class="mobile-actions">' +
-      '<a class="sgs-btn sgs-btn-primary sgs-btn-lg" href="' + sitePath("contact/contact.html") + '"><span>Get a Free Consultation</span></a>' +
+      '<a class="sgs-btn sgs-btn-primary sgs-btn-lg" href="' + sitePath("contact/") + '"><span>Get a Free Consultation</span></a>' +
       '<a class="mobile-call" href="' + C.phones[0].href + '">Call ' + C.phones[0].label + "</a>" +
       "</div></nav></div>";
 
@@ -185,7 +191,7 @@
 
   function megaCol(title, items) {
     var lis = items.map(function (p) {
-      return '<li><a href="' + sitePath("products/product.html?p=" + p.slug) + '">' + esc(p.name) + "</a></li>";
+      return '<li><a href="' + productHref(p) + '">' + esc(p.name) + "</a></li>";
     }).join("");
     return '<div class="mega-col"><h3 class="mega-title">' + title + '</h3><ul class="mega-list">' + lis + "</ul></div>";
   }
@@ -276,7 +282,7 @@
 
     var prodLinks = SGS.products.map(function (p) {
       var shortName = p.name.replace(/\s+in\s+Bangalore.*$/i, "");
-      return '<li><a href="' + sitePath("products/product.html?p=" + p.slug) + '">' + esc(shortName) + "</a></li>";
+      return '<li><a href="' + productHref(p) + '">' + esc(shortName) + "</a></li>";
     }).join("");
 
     var socials = [
@@ -319,7 +325,7 @@
   function buildFloating() {
     var host = $("#site-fab");
     if (!host) return;
-    var activeProd = PAGE === "product" ? SGS.productBySlug(new URLSearchParams(location.search).get("p")) : null;
+    var activeProd = PAGE === "product" ? SGS.productBySlug(document.body.getAttribute("data-product-slug") || new URLSearchParams(location.search).get("p")) : null;
     var fabMsg = activeProd
       ? "Hello SGS Windows & Doors, I would like a quote and site visit for " + activeProd.name + "."
       : "Hello SGS Windows & Doors, I would like a free consultation for uPVC / aluminium windows and doors in Bangalore.";
@@ -441,7 +447,7 @@
       '<div class="product-card-body"><div><span class="product-card-category">' + esc(p.categoryLabel) + "</span>" +
       '<h3 class="product-card-title">' + esc(p.name) + "</h3>" +
       '<p class="product-card-summary">' + esc(p.summary) + "</p></div>" +
-      '<div class="product-card-actions"><a class="view-btn" href="' + sitePath("products/product.html?p=" + p.slug) + '">View Details ' + ICON.arrow + "</a>" +
+      '<div class="product-card-actions"><a class="view-btn" href="' + productHref(p) + '">View Details ' + ICON.arrow + "</a>" +
       '<div class="product-card-tools">' +
       '<a class="product-wa-btn" href="' + waHref + '" target="_blank" rel="noopener noreferrer" aria-label="Enquire on WhatsApp about ' + esc(p.name) + '" title="WhatsApp Enquiry">' + ICON.waSm + "</a>" +
       '<button type="button" class="product-quickview-btn" data-quickview="' + p.slug + '" aria-label="Quick view ' + esc(p.name) + '" title="Quick View">' +
@@ -467,7 +473,7 @@
         '<p class="lead-text" style="margin-top:1.25rem;max-width:32rem">' + esc(a.text) + "</p>" +
         '<ul class="pill-list" style="margin-top:1.5rem">' + pills + "</ul>" +
         '<div class="d-flex flex-wrap align-items-center gap-3" style="margin-top:1.75rem">' +
-        '<a class="sgs-btn sgs-btn-ghost" href="' + sitePath("contact/contact.html") + '"><span>Discuss your ' + esc(a.title.toLowerCase()) + ' project ' + ICON.arrow + "</span></a>" +
+        '<a class="sgs-btn sgs-btn-ghost" href="' + sitePath("contact/") + '"><span>Discuss your ' + esc(a.title.toLowerCase()) + ' project ' + ICON.arrow + "</span></a>" +
         '<a class="sgs-btn sgs-btn-wa-outline" href="' + waHref + '" target="_blank" rel="noopener noreferrer"><span>' + ICON.waSm + " WhatsApp</span></a>" +
         "</div>" +
         "</div></div>"
@@ -675,7 +681,7 @@
     var host = $("[data-product-detail]");
     if (!host) return;
     var params = new URLSearchParams(location.search);
-    var slug = params.get("p");
+    var slug = document.body.getAttribute("data-product-slug") || params.get("p");
     var p = slug ? SGS.productBySlug(slug) : null;
 
     if (!p) {
@@ -685,7 +691,7 @@
         '<span class="eyebrow eyebrow-dark">Product not found</span>' +
         '<h1 style="margin-top:1.5rem">We couldn\u2019t find that product</h1>' +
         '<p class="lead-text" style="max-width:32rem;margin:1.5rem auto 0">The product you are looking for may have been renamed. Browse the full SGS range instead.</p>' +
-        '<div style="margin-top:2.5rem"><a class="sgs-btn sgs-btn-primary sgs-btn-lg" href="' + sitePath("products/products.html") + '"><span>Back to Products ' + ICON.arrow + "</span></a></div></div>";
+        '<div style="margin-top:2.5rem"><a class="sgs-btn sgs-btn-primary sgs-btn-lg" href="' + sitePath("products/") + '"><span>Back to Products ' + ICON.arrow + "</span></a></div></div>";
       return;
     }
 
@@ -695,7 +701,7 @@
     setMeta('meta[property="og:description"]', p.metaDescription || p.summary);
     setMeta('meta[name="twitter:title"]', p.seoTitle || document.title);
     setMeta('meta[name="twitter:description"]', p.metaDescription || p.summary);
-    setCanonical("products/product.html?p=" + p.slug);
+    setCanonical(p.urlSlug || ("products/"));
 
     var shots = [[p.hero, p.name]].concat(p.gallery);
     var feats = p.features.map(function (f) { return "<li>" + esc(f) + "</li>"; }).join("");
@@ -788,7 +794,7 @@
 
     host.innerHTML =
       '<div class="container"><nav aria-label="Breadcrumb" style="padding-top:8rem"><ol class="crumbs">' +
-      '<li><a href="' + sitePath("index.html") + '">Home</a></li><li><a href="' + sitePath("products/products.html") + '">Products</a></li>' +
+      '<li><a href="' + sitePath("") + '">Home</a></li><li><a href="' + sitePath("products/") + '">Products</a></li>' +
       '<li><span class="current">' + esc(p.name) + "</span></li></ol></nav>" +
 
       '<div class="row g-5 align-items-start" style="padding-top:2rem">' +
@@ -809,7 +815,7 @@
         ? '<h2 style="font-family:var(--font-sans);font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;margin-top:2.5rem">SGS Colour Range</h2><div class="finish-strip" style="margin-top:1rem">' + swatches + "</div>"
         : "") +
       '<div class="d-flex flex-wrap gap-3" style="margin-top:2.25rem">' +
-      '<a class="sgs-btn sgs-btn-primary sgs-btn-lg" href="' + sitePath("contact/contact.html") + '"><span>Enquire About This Product ' + ICON.arrow + "</span></a>" +
+      '<a class="sgs-btn sgs-btn-primary sgs-btn-lg" href="' + sitePath("contact/") + '"><span>Enquire About This Product ' + ICON.arrow + "</span></a>" +
       '<a class="sgs-btn sgs-btn-wa sgs-btn-lg" href="' + waUrl("Hello SGS Windows & Doors, I would like a quotation and site visit for " + p.name + ".") + '" target="_blank" rel="noopener noreferrer"><span>' + ICON.waSm + " WhatsApp Quote</span></a>" +
       '<a class="sgs-btn sgs-btn-outline sgs-btn-lg" href="' + C.phones[1].href + '"><span>Call ' + C.phones[1].label + "</span></a>" +
       "</div></div></div>" +
@@ -818,7 +824,7 @@
       extraContent +
 
       (p.content
-        ? '<div class="cta-band" style="margin-top:3rem"><h2>' + esc(p.content.quotationTitle || ("Enquire about " + p.name.toLowerCase())) + '</h2><p style="margin-top:1rem">' + esc(fillTokens(p.content.quotation)) + '</p><p style="margin-top:1rem">Call: ' + esc(C.phones[0].label) + '<br>WhatsApp: ' + esc(C.phones[0].label) + '<br>Email: ' + esc(C.emails[0]) + '</p><div class="d-flex flex-wrap gap-3" style="margin-top:1.5rem"><a class="sgs-btn sgs-btn-light sgs-btn-lg" href="' + sitePath("contact/contact.html") + '"><span>Request a Site Measurement</span></a><a class="sgs-btn sgs-btn-wa sgs-btn-lg" href="' + waUrl("Hello SGS Windows & Doors, I would like a site measurement and quote for " + p.name + ".") + '" target="_blank" rel="noopener noreferrer"><span>' + ICON.waSm + " WhatsApp Us</span></a></div></div>"
+        ? '<div class="cta-band" style="margin-top:3rem"><h2>' + esc(p.content.quotationTitle || ("Enquire about " + p.name.toLowerCase())) + '</h2><p style="margin-top:1rem">' + esc(fillTokens(p.content.quotation)) + '</p><p style="margin-top:1rem">Call: ' + esc(C.phones[0].label) + '<br>WhatsApp: ' + esc(C.phones[0].label) + '<br>Email: ' + esc(C.emails[0]) + '</p><div class="d-flex flex-wrap gap-3" style="margin-top:1.5rem"><a class="sgs-btn sgs-btn-light sgs-btn-lg" href="' + sitePath("contact/") + '"><span>Request a Site Measurement</span></a><a class="sgs-btn sgs-btn-wa sgs-btn-lg" href="' + waUrl("Hello SGS Windows & Doors, I would like a site measurement and quote for " + p.name + ".") + '" target="_blank" rel="noopener noreferrer"><span>' + ICON.waSm + " WhatsApp Us</span></a></div></div>"
         : "") +
 
       '<div class="sep-note" style="border-color:var(--navy-100)">' + esc(SGS.finishNote) + "</div>" +
@@ -826,7 +832,7 @@
       '<div class="row g-5" style="padding-top:3rem">' +
       '<div class="col-12 col-lg-6"><span class="eyebrow eyebrow-dark">Related Products</span>' +
       '<h2 style="margin-top:1.25rem">Complete the specification</h2>' +
-      '<div style="margin-top:2rem"><a class="sgs-btn sgs-btn-outline" href="' + sitePath("products/products.html") + '"><span>View Full Range</span></a></div></div></div>' +
+      '<div style="margin-top:2rem"><a class="sgs-btn sgs-btn-outline" href="' + sitePath("products/") + '"><span>View Full Range</span></a></div></div></div>' +
       '<div class="prod-grid" data-product-grid style="margin-top:2.5rem">' + related + "</div>" +
       "</div>";
 
@@ -1161,7 +1167,7 @@
           '<ul class="spec-list" style="margin-top:1.1rem">' + specs + "</ul>" +
           '<p class="small-caps" style="margin-top:1.5rem;color:var(--cyan-600)">Systems in this range</p>' +
           '<ul class="pill-list" style="margin-top:.75rem">' + range + "</ul>" +
-          '<div style="margin-top:1.75rem"><a class="sgs-btn sgs-btn-primary" href="' + sitePath("contact/contact.html") + '"><span>Enquire About This System ' +
+          '<div style="margin-top:1.75rem"><a class="sgs-btn sgs-btn-primary" href="' + sitePath("contact/") + '"><span>Enquire About This System ' +
           '<i class="bi bi-arrow-right arrow" aria-hidden="true"></i></span></a></div>' +
           "</div></div></div>";
       }).join("") +
@@ -1282,10 +1288,10 @@
       "<p>" + esc(p.summary) + "</p>" +
       '<ul class="qv-feats">' + feats + "</ul>" +
       '<div class="d-flex flex-wrap gap-2" style="margin-top:1.5rem">' +
-      '<a class="sgs-btn sgs-btn-primary" href="' + sitePath("products/product.html?p=" + p.slug) + '"><span>Full Details ' +
+      '<a class="sgs-btn sgs-btn-primary" href="' + productHref(p) + '"><span>Full Details ' +
       '<i class="bi bi-arrow-right arrow" aria-hidden="true"></i></span></a>' +
       '<a class="sgs-btn sgs-btn-wa" href="' + waUrl("Hello SGS Windows & Doors, I am interested in " + p.name + ". Please share details and a quotation.") + '" target="_blank" rel="noopener noreferrer"><span>' + ICON.waSm + " WhatsApp</span></a>" +
-      '<a class="sgs-btn sgs-btn-outline" href="' + sitePath("contact/contact.html") + '"><span>Enquire</span></a>' +
+      '<a class="sgs-btn sgs-btn-outline" href="' + sitePath("contact/") + '"><span>Enquire</span></a>' +
       "</div></div></div></div></div></div></div>";
 
     document.body.appendChild(wrap.firstElementChild);
